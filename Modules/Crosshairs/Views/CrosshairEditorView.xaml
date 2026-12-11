@@ -1,0 +1,178 @@
+<UserControl xmlns:ui="clr-namespace:RncsProject.Views" x:Class="RncsProject.Modules.Crosshairs.Views.CrosshairEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RncsProject.Modules.Crosshairs.Views" xmlns:controls="clr-namespace:RncsProject.Modules.Crosshairs.Controls">
+    <UserControl.Resources><Style TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}"/><Style TargetType="TabItem"><Setter Property="Foreground" Value="White"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="Tile" CornerRadius="7" Background="#07172C" BorderBrush="#164268" BorderThickness="1" MinWidth="61" Margin="2" Padding="5,4"><ContentPresenter ContentSource="Header" HorizontalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Tile" Property="Background" Value="#0969AC"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></UserControl.Resources>
+<Grid Margin="7"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="3,0,3,5">
+        <Border DockPanel.Dock="Right" Style="{StaticResource CardStyle}" Margin="6,0,0,0" Padding="6" VerticalAlignment="Center">
+            <WrapPanel>
+                <CheckBox Content="Actif" VerticalAlignment="Center" Margin="0,0,6,0"
+                          IsChecked="{Binding IsOverlayActive,Mode=OneWay}" Click="Overlay_Click"/>
+                <Button Padding="5,2" MinHeight="27" MaxWidth="110" Content="{Binding OverlayKey}" ToolTip="Modifier le bind principal"
+                        Command="{Binding CaptureShortcutCommand}" CommandParameter="Overlay">
+                    <Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate>
+                </Button>
+                <Button Padding="5,2" MinHeight="27" Content="ON/OFF" Click="Overlay_Click"/>
+            </WrapPanel>
+        </Border>
+        <StackPanel>
+            <TextBlock FontSize="24" FontWeight="Bold"><Run Text="Cross"/><Run Text="hair" Foreground="#00DCFF"/></TextBlock>
+            <TextBlock FontSize="12" TextWrapping="Wrap" Text="Un viseur affiché au centre de ton écran, par-dessus tes jeux."/>
+        </StackPanel>
+    </DockPanel>
+<Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.18*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Border Margin="0,0,8,0" Padding="7"><Border.Style><StaticResource ResourceKey="CardStyle"/></Border.Style><DockPanel><TextBlock DockPanel.Dock="Top" Text="⚙   Réglages avancés" FontSize="16" FontWeight="Bold" Margin="3,0,0,4"/><TabControl x:Name="Sections" Background="Transparent" BorderThickness="0"><TabItem Header="Forme"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="4"><Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="↔"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Longueur"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Size}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding Size,StringFormat={}{0:0} px}"/></Border></Grid>
+<Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="☰"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Épaisseur"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="1" Maximum="20" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Thickness}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding Thickness,StringFormat={}{0:0} px}"/></Border></Grid>
+<Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="⇄"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Écart au centre"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="0" Maximum="50" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding Gap}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding Gap,StringFormat={}{0:0} px}"/></Border></Grid>
+<Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="●"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Point central"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="0" Maximum="20" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding CenterDotSize}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding CenterDotSize,StringFormat={}{0:0} px}"/></Border></Grid>
+<Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="◎"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Épais. contour"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding OutlineThickness}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding OutlineThickness,StringFormat={}{0:0} px}"/></Border></Grid>
+<Grid Height="24"><Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions><TextBlock Foreground="#00E8FF" FontSize="15" VerticalAlignment="Center" Text="⊕"/><TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Taille globale"/><Slider Grid.Column="2" Style="{StaticResource RncsSliderStyle}" Margin="4,0,9,0" VerticalAlignment="Center" Minimum="25" Maximum="200" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding GlobalScale}"/><Border Grid.Column="3" VerticalAlignment="Center" Background="#091C35" CornerRadius="5" Padding="4"><TextBlock HorizontalAlignment="Center" Text="{Binding GlobalScale,StringFormat={}{0:0} %}"/></Border></Grid><UniformGrid Columns="2" Margin="0,3"><CheckBox Content="Contour" IsChecked="{Binding OutlineEnabled}"/><CheckBox Margin="14,0" Content="Branche du haut" IsChecked="{Binding TopEnabled}"/></UniformGrid><WrapPanel Margin="0,5">
+    <Button Content="⟳   Réinitialiser" Command="{Binding ResetCommand}" Margin="0,0,6,0"/>
+    <Button Content="Écran" Click="Monitor_Click" ToolTip="{Binding SelectedMonitor.DisplayLabel}">
+        <Button.ContextMenu>
+            <ContextMenu Placement="Bottom" Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"/>
+        </Button.ContextMenu>
+    </Button>
+</WrapPanel>
+                    <TextBlock Text="Bibliothèque de formes" FontWeight="SemiBold" Margin="2,2,0,5"/>
+                    <ListBox ItemsSource="{Binding ShapeOptions}"
+                             SelectedValuePath="Preview.Style"
+                             SelectedValue="{Binding SelectedShape, Mode=TwoWay}"
+                             AutomationProperties.Name="Bibliothèque de formes"
+                             Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Label}"/>
+                                <Setter Property="ToolTip" Value="{Binding Label}"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Tile" Margin="2" Padding="2" CornerRadius="7"
+                                                    Background="{StaticResource CardBrush}"
+                                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Tile" Property="Background" Value="#102A46"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Tile" Property="Background" Value="#103478"/>
+                                                    <Setter TargetName="Tile" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                    <Setter TargetName="Tile" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <controls:CrosshairPreviewControl Height="31" Configuration="{Binding Preview}" ClipToBounds="True"/>
+                                    <TextBlock Text="{Binding Label}" TextAlignment="Center" FontSize="10"
+                                               TextWrapping="Wrap" Margin="1,0,1,2"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel></ScrollViewer></TabItem><TabItem Header="Couleur" x:Name="ColorTab"><local:ColorStudio/></TabItem><TabItem Header="Mes profils">
+<Grid Margin="5"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+<DockPanel Margin="0,1,0,5"><Button DockPanel.Dock="Right" Content="⋯" Click="More_Click" ToolTip="Options de l’éditeur" VerticalAlignment="Top"><Button.ContextMenu><ContextMenu>
+<MenuItem Header="Sauvegarder le viseur courant" Command="{Binding SaveCommand}"/><MenuItem Header="Importer JSON" Command="{Binding ImportCommand}"/><MenuItem Header="Exporter JSON" Command="{Binding ExportCommand}"/><MenuItem Header="Réinitialiser le viseur" Command="{Binding ResetCommand}"/>
+</ContextMenu></Button.ContextMenu></Button><Path DockPanel.Dock="Left" Width="30" Height="30" Margin="0,0,12,0" Stretch="Uniform" Fill="#00DFFF" Data="M0,7 L15,0 30,7 15,14 Z M0,13 L3,11 15,17 27,11 30,13 15,21 Z M0,20 L3,18 15,24 27,18 30,20 15,28 Z"/><StackPanel><TextBlock Text="Mes profils" FontSize="20" FontWeight="SemiBold"/><TextBlock Text="Enregistrez et gérez vos configurations" Foreground="{StaticResource MutedBrush}"/></StackPanel></DockPanel>
+<Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.18*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<DockPanel Margin="0,0,10,0"><Button DockPanel.Dock="Top" Content="＋   Nouveau profil" Click="NewProfile_Click" Height="27" Margin="0,0,0,4"/>
+<ListBox x:Name="Profiles" ItemsSource="{Binding SavedCrosshairs}" SelectedIndex="0" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Row" Background="#061326" BorderBrush="#173452" BorderThickness="1" CornerRadius="7" Margin="0,2" Padding="6,3"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#103478"/><Setter TargetName="Row" Property="BorderBrush" Value="#00BDFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle><ListBox.ItemTemplate><DataTemplate><DockPanel><Ellipse DockPanel.Dock="Left" Width="13" Height="13" Fill="{Binding Color}" Margin="2,0,8,0"/><TextBlock Text="{Binding Name}" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel></DataTemplate></ListBox.ItemTemplate></ListBox></DockPanel>
+<Grid Grid.Column="1"><Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Border Background="#031024" BorderBrush="#165187" BorderThickness="1" CornerRadius="10"><DockPanel><TextBlock DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="4" Text="{Binding SelectedItem.Name,ElementName=Profiles,TargetNullValue='Aucun profil'}"/><controls:CrosshairPreviewControl Configuration="{Binding SelectedItem,ElementName=Profiles}"/></DockPanel></Border>
+<StackPanel Grid.Row="1" Margin="0,7,0,0"><StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers><DataTrigger Binding="{Binding SelectedItem,ElementName=Profiles}" Value="{x:Null}"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></StackPanel.Style><Button Content="▱   Charger" Click="LoadProfile_Click"/><Button Content="✎   Renommer" Click="RenameProfile_Click" Margin="0,3"/><Button Content="⌫   Supprimer" Click="DeleteProfile_Click"/></StackPanel></Grid></Grid></Grid></TabItem><TabItem Header="Raccourcis"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="3">
+    <DockPanel Margin="0,0,0,2" MinHeight="24"><Button DockPanel.Dock="Right" MinWidth="92" MaxWidth="134" MinHeight="27" Padding="5,2" Content="{Binding OverlayKey}" Command="{Binding CaptureShortcutCommand}" CommandParameter="Overlay" ToolTip="Modifier le raccourci" AutomationProperties.Name="Modifier le raccourci : Afficher / masquer"><Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate></Button><TextBlock Text="Afficher / masquer" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/></DockPanel>
+    <DockPanel Margin="0,0,0,2" MinHeight="24"><Button DockPanel.Dock="Right" MinWidth="92" MaxWidth="134" MinHeight="27" Padding="5,2" Content="{Binding ProfileKey}" Command="{Binding CaptureShortcutCommand}" CommandParameter="Profile" ToolTip="Modifier le raccourci" AutomationProperties.Name="Modifier le raccourci : Changer de profil"><Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate></Button><TextBlock Text="Changer de profil" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/></DockPanel>
+    <DockPanel Margin="0,0,0,2" MinHeight="24"><Button DockPanel.Dock="Right" MinWidth="92" MaxWidth="134" MinHeight="27" Padding="5,2" Content="{Binding ResetKey}" Command="{Binding CaptureShortcutCommand}" CommandParameter="Reset" ToolTip="Modifier le raccourci" AutomationProperties.Name="Modifier le raccourci : Réinitialiser"><Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate></Button><TextBlock Text="Réinitialiser" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/></DockPanel>
+    <DockPanel Margin="0,0,0,2" MinHeight="24"><Button DockPanel.Dock="Right" MinWidth="92" MaxWidth="134" MinHeight="27" Padding="5,2" Content="{Binding GrowKey}" Command="{Binding CaptureShortcutCommand}" CommandParameter="Grow" ToolTip="Modifier le raccourci" AutomationProperties.Name="Modifier le raccourci : Agrandir le viseur"><Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate></Button><TextBlock Text="Agrandir le viseur" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/></DockPanel>
+    <DockPanel Margin="0,0,0,2" MinHeight="24"><Button DockPanel.Dock="Right" MinWidth="92" MaxWidth="134" MinHeight="27" Padding="5,2" Content="{Binding ShrinkKey}" Command="{Binding CaptureShortcutCommand}" CommandParameter="Shrink" ToolTip="Modifier le raccourci" AutomationProperties.Name="Modifier le raccourci : Réduire le viseur"><Button.ContentTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate></Button.ContentTemplate></Button><TextBlock Text="Réduire le viseur" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/></DockPanel>
+<TextBlock Text="{Binding ShortcutStatus}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" AutomationProperties.LiveSetting="Polite">
+    <TextBlock.Style><Style TargetType="TextBlock">
+        <Style.Triggers><DataTrigger Binding="{Binding ShortcutStatus}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+    </Style></TextBlock.Style>
+</TextBlock>
+<Expander Header="Options de l’éditeur" Margin="0,5,0,0"><StackPanel><StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,7,0,0">
+                            <TextBlock Text="ZOOM" FontSize="9" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                            <Slider Style="{StaticResource RncsSliderStyle}" Minimum="0.6" Maximum="1.5" Value="{Binding PreviewZoom}" Width="76" Margin="5,0"/>
+                            <CheckBox Content="Clair" IsChecked="{Binding PreviewLight}" VerticalAlignment="Center"/>
+                            <CheckBox Content="Jeu" IsChecked="{Binding PreviewGame}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel><Expander Header="Autres réglages" IsExpanded="False" Margin="0,0,0,6">
+                            <StackPanel Margin="8,6,4,4">
+                                <TextBlock Text="Taille" Style="{StaticResource BodyText}"/>
+                                <DockPanel Margin="0,2,0,8"><TextBox DockPanel.Dock="Right" Width="48" Text="{Binding Size, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="5,3"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="1" Maximum="100" Value="{Binding Size, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="0,0,8,0"/></DockPanel>
+                                <TextBlock Text="Épaisseur" Style="{StaticResource BodyText}"/>
+                                <DockPanel Margin="0,2,0,8"><TextBox DockPanel.Dock="Right" Width="48" Text="{Binding Thickness, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="5,3"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="1" Maximum="20" Value="{Binding Thickness, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/></DockPanel>
+                                <TextBlock Text="Espacement" Style="{StaticResource BodyText}"/>
+                                <DockPanel Margin="0,2,0,8"><TextBox DockPanel.Dock="Right" Width="48" Text="{Binding Gap, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="5,3"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="0" Maximum="50" Value="{Binding Gap, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/></DockPanel>
+                                <TextBlock Text="Opacité" Style="{StaticResource BodyText}"/>
+                                <DockPanel Margin="0,2,0,4"><TextBox DockPanel.Dock="Right" Width="48" Text="{Binding Opacity, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="5,3"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="0" Maximum="100" Value="{Binding Opacity, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/></DockPanel>
+                            </StackPanel>
+                        </Expander><Expander Header="Contour, point et cercle" IsExpanded="False" Margin="0,0,0,6">
+                            <StackPanel Margin="8,6,4,4">
+                                <CheckBox Content="Contour" IsChecked="{Binding OutlineEnabled}" Margin="0,4"/>
+                                <DockPanel Margin="0,2,0,8"><TextBlock Text="Couleur du contour" VerticalAlignment="Center" Style="{StaticResource BodyText}"/><TextBox Text="{Binding OutlineColor, UpdateSourceTrigger=PropertyChanged}" Width="82" Height="28" Padding="4,3" Margin="6,0,0,0"/></DockPanel>
+                                <TextBlock Text="Épais. contour" Style="{StaticResource BodyText}"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="0" Maximum="10" Value="{Binding OutlineThickness}"/>
+                                <CheckBox Content="Point central" IsChecked="{Binding CenterDotEnabled}" Margin="0,7,0,3"/>
+                                <TextBlock Text="Taille du point" Style="{StaticResource BodyText}"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="0" Maximum="20" Value="{Binding CenterDotSize}"/>
+                                <TextBox Text="{Binding CenterDotColor, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="6,3" Margin="0,2,0,6" ToolTip="Couleur du point (HEX)"/>
+                                <TextBlock Text="Opacité du point" Style="{StaticResource BodyText}"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="0" Maximum="100" Value="{Binding CenterDotOpacity}"/>
+                                <TextBlock Text="Rotation" Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
+                                <DockPanel><TextBox DockPanel.Dock="Right" Width="48" Text="{Binding Rotation, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="5,3"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="-180" Maximum="180" Value="{Binding Rotation}" Margin="0,0,8,0"/></DockPanel>
+                                <CheckBox Content="Cercle extérieur" IsChecked="{Binding OuterCircleEnabled}" Margin="0,6,0,0"/>
+                                <TextBlock Text="Taille du cercle" Style="{StaticResource BodyText}"/><Slider Style="{StaticResource RncsSliderStyle}" Minimum="5" Maximum="100" Value="{Binding OuterCircleSize}"/>
+                            </StackPanel>
+                        </Expander><Expander Header="Branches visibles" IsExpanded="False" Margin="0,0,0,6">
+                            <StackPanel Margin="8,6,4,4">
+                                <CheckBox Content="Branche horizontale uniquement" IsChecked="{Binding HorizontalOnly}" Margin="0,4"/>
+                                <CheckBox Content="Branche verticale uniquement" IsChecked="{Binding VerticalOnly}" Margin="0,4"/>
+                                <WrapPanel Margin="0,6,0,0"><CheckBox Content="Haut" IsChecked="{Binding TopEnabled}" Margin="0,0,8,4"/><CheckBox Content="Bas" IsChecked="{Binding BottomEnabled}" Margin="0,0,8,4"/><CheckBox Content="Gauche" IsChecked="{Binding LeftEnabled}" Margin="0,0,8,4"/><CheckBox Content="Droite" IsChecked="{Binding RightEnabled}" Margin="0,0,8,4"/></WrapPanel>
+                            </StackPanel>
+                        </Expander><TextBlock Text="Style du viseur"/><ComboBox ItemsSource="{Binding Styles}" SelectedItem="{Binding Style}"/><TextBlock Text="ÉCRANS" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="Bold" Margin="0,18,0,8"/>
+                        <ComboBox ItemsSource="{Binding Monitors}" DisplayMemberPath="DisplayLabel" SelectedItem="{Binding SelectedMonitor}" Height="32"/>
+                        <TextBlock Text="Le viseur est centré sur l’écran choisi. Le plein écran exclusif peut empêcher son affichage." Style="{StaticResource BodyText}" FontSize="11" Margin="0,5,0,0"/>
+                        </StackPanel></Expander></StackPanel></ScrollViewer></TabItem></TabControl></DockPanel></Border>
+<Border Grid.Column="1" BorderBrush="#00AEFF" BorderThickness="2" Background="#041223" CornerRadius="12" Padding="3">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    
+                    
+                    <Border Grid.Row="2" Background="{Binding PreviewBackground}" CornerRadius="10" Margin="0" ClipToBounds="True">
+                        <ui:RoundedGrid Radius="10">
+                            <Image Source="/Resources/Images/Arena.png" Stretch="UniformToFill" Opacity=".92" Visibility="{Binding PreviewGame, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            <controls:CrosshairPreviewControl AutomationProperties.AutomationId="LiveCrosshair" Configuration="{Binding Configuration}"  RenderTransformOrigin="0.5,0.5">
+                                <FrameworkElement.RenderTransform><ScaleTransform ScaleX="{Binding PreviewZoom}" ScaleY="{Binding PreviewZoom}"/></FrameworkElement.RenderTransform>
+                            </controls:CrosshairPreviewControl>
+                            
+                        </ui:RoundedGrid>
+                    </Border>
+                    <Border Grid.Row="3" Background="#102747" Padding="6" CornerRadius="8">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSelected, ElementName=ColorTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="ⓘ   Utilise le crosshair directement en jeu pour un meilleur confort." TextWrapping="Wrap"/></Border>
+                </Grid>
+            </Border>
+
+            </Grid><TextBlock Grid.Row="2" TextWrapping="Wrap" Text="{Binding Status}" Margin="2,4,0,0"/></Grid></UserControl>

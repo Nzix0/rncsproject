@@ -1,0 +1,39 @@
+<Window x:Class="RncsProject.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:RncsProject.ViewModels"
+        xmlns:views="clr-namespace:RncsProject.Views"
+        Title="RncsProject" Width="1000" Height="650" MinWidth="850" MinHeight="550"
+        WindowStartupLocation="Manual" WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="True"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="Transparent" Foreground="{StaticResource TextBrush}"
+        Icon="/Resources/Images/RncsLogo.ico">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+    <Window.DataContext><vm:MainViewModel/></Window.DataContext>
+    <Border CornerRadius="16" BorderBrush="{StaticResource FrameEdgeBrush}" BorderThickness="1" Background="{StaticResource BackgroundBrush}" ClipToBounds="True">
+        <views:RoundedGrid Radius="15">
+            <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+            <Path Grid.RowSpan="3" Data="M0,92 C240,26 405,126 640,75 C866,27 1054,108 1280,52 L1280,180 L0,180 Z" Stretch="Fill" Height="180" VerticalAlignment="Bottom" IsHitTestVisible="False" Fill="#0B1C2C" Opacity="0.48"/>
+            <Path Grid.RowSpan="3" Data="M0,130 C240,64 440,152 670,112 C900,72 1050,160 1280,98 L1280,180 L0,180 Z" Stretch="Fill" Height="128" VerticalAlignment="Bottom" IsHitTestVisible="False" Fill="#07131F" Opacity="0.72"/>
+            <views:TopBar Grid.Row="0"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="0.155*" MinWidth="164" MaxWidth="260"/><ColumnDefinition Width="0.845*"/></Grid.ColumnDefinitions>
+                <views:Sidebar Grid.Column="0"/>
+                <Border Grid.Column="1" Margin="4,8,8,6" CornerRadius="16" BorderThickness="1" BorderBrush="{StaticResource FrameEdgeBrush}">
+                    <views:RoundedGrid Radius="15" Background="{StaticResource BackgroundBrush}">
+                        <ContentControl x:Name="PageHost" Content="{Binding CurrentPage}"/>
+            
+        </views:RoundedGrid>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="14,0,33,0">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="ⓘ    RncsProject · Une application pensée pour les gamers." Foreground="{StaticResource MutedBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="♥    Merci d’utiliser RncsProject !" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/></StackPanel>
+                </DockPanel>
+            </Border>
+        </views:RoundedGrid>
+    </Border>
+</Window>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ApplicationIcon>Resources\Images\RncsLogo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>RncsProject</AssemblyName>
+    <RootNamespace>RncsProject</RootNamespace>
+    <Version>0.2.1</Version>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\RncsLogo.png"/>
+    <Resource Include="Resources\Images\Arena.png"/>
+    <Resource Include="Resources\Images\RncsLogo.ico"/>
+    <Compile Remove="tests\**\*.cs" />
+  </ItemGroup>
+  <Target Name="KeepRecentRncsLaunchers" AfterTargets="Publish"
+          Condition="'$(SkipRncsLauncherRetention)' != 'true' and '$(OS)' == 'Windows_NT' and Exists('$(PublishDir)RncsProject.exe')">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\scripts\Keep-RecentLaunchers.ps1&quot; -PublishedExe &quot;$(PublishDir)RncsProject.exe&quot;" />
+  </Target>
+</Project>

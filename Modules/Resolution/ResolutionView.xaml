@@ -1,0 +1,168 @@
+<UserControl x:Class="RncsProject.Modules.Resolution.ResolutionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnLoaded" Unloaded="OnUnloaded">
+    <UserControl.Resources>
+        <Style x:Key="DisplayComboBox" TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="25"/>
+            <Setter Property="Padding" Value="7,2,27,2"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Background" Value="#071525"/>
+            <Setter Property="BorderBrush" Value="#284D6B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="8,4"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                                        <ContentPresenter/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#12466B"/>
+                            </Trigger>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter Property="Background" Value="#1B3855"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="Frame" CornerRadius="7" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+                            <ToggleButton IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                          Focusable="False" ClickMode="Press" Cursor="Hand">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent">
+                                            <Path Data="M0,0 L4,4 L8,0" Stroke="#7FD6FA" StrokeThickness="1.25"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <TextBlock Text="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Margin="{TemplateBinding Padding}" TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border Background="#09192A" BorderBrush="#2D7298" BorderThickness="1" CornerRadius="7" Padding="2"
+                                        Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <ScrollViewer CanContentScroll="True" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="#42BDE8"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="#71D8FF"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="#42BDE8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Frame" Property="Opacity" Value=".55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="9,4,9,5">
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardStyle}" Margin="0,0,0,5" Padding="8">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#071223"/>
+                        <GradientStop Color="#103C61" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" Text="&#xE7F4;"
+                               FontSize="27" Foreground="#42D7FF" Margin="4,0,18,0" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <TextBlock Text="Résolution" FontSize="21" FontWeight="SemiBold"/>
+                        <TextBlock Text="Choisis la résolution et la fréquence de ton écran."
+                                   Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,5" Padding="8">
+                <StackPanel>
+                    <TextBlock Text="Résolution personnalisée" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="1.25*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Background="#071525" BorderBrush="{StaticResource FrameEdgeBrush}"
+                                BorderThickness="1" CornerRadius="11" Padding="8">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Bureau Windows" HorizontalAlignment="Center"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <Viewbox StretchDirection="DownOnly" Height="43" Margin="0,3">
+                                    <TextBlock x:Name="CurrentDimensions" FontSize="40" Foreground="#42D7FF"
+                                               FontWeight="SemiBold" Text="—"/>
+                                </Viewbox>
+                                <TextBlock x:Name="CurrentRate" HorizontalAlignment="Center"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock x:Name="RenderInfo" TextWrapping="Wrap" Margin="0,6,0,0"
+                                           Foreground="#42D7FF" AutomationProperties.LiveSetting="Polite"/>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Grid.Column="2">
+                            <Label Target="{Binding ElementName=Screens}" Content="Écran" Foreground="{StaticResource TextBrush}" Padding="0,0,0,2"/>
+                            <ComboBox x:Name="Screens" SelectionChanged="ScreenChanged" Style="{StaticResource DisplayComboBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Label Target="{Binding ElementName=Dimensions}" Content="Résolution" Foreground="{StaticResource TextBrush}" Padding="0,3,0,1"/>
+                            <ComboBox x:Name="Dimensions" Style="{StaticResource DisplayComboBox}"
+                                      SelectionChanged="ResolutionChanged" MaxDropDownHeight="300"
+                                      AutomationProperties.Name="Résolutions disponibles"/>
+                            <UniformGrid x:Name="CustomInputs" Columns="2" Margin="0,3,0,0" Visibility="Collapsed">
+                                <StackPanel Margin="0,0,4,0"><Label Target="{Binding ElementName=CustomWidth}" Content="Largeur (px)"/><TextBox x:Name="CustomWidth" MaxLength="5"/></StackPanel>
+                                <StackPanel><Label Target="{Binding ElementName=CustomHeight}" Content="Hauteur (px)"/><TextBox x:Name="CustomHeight" MaxLength="5"/></StackPanel>
+                            </UniformGrid>
+                            <Label Target="{Binding ElementName=Rates}" Content="Fréquence (Hz)"
+                                   Foreground="{StaticResource TextBrush}" Padding="0,3,0,1"/>
+                            <ComboBox x:Name="Rates" Style="{StaticResource DisplayComboBox}"
+                                      AutomationProperties.Name="Fréquence (Hz)"/>
+                            <WrapPanel HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Button x:Name="ResetButton" Content="Réinitialiser" Click="ResetMode"
+                                        Style="{StaticResource QuietButtonStyle}"
+                                        ToolTipService.ShowOnDisabled="True" Margin="0,0,6,0"/>
+                                <Button x:Name="ApplyButton" Content="Appliquer" Click="ApplyMode"
+                                        Style="{StaticResource ActionButtonStyle}" MinWidth="100"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,4,0,0"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer></DockPanel>
+</UserControl>
