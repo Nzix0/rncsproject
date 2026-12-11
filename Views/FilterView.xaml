@@ -1,0 +1,112 @@
+<UserControl x:Class="RncsProject.Views.FilterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="FilterButton" TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="12,9">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Filtres de couleur" FontSize="25" FontWeight="Bold" Margin="0,0,0,8"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="350"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource CardStyle}" Padding="9">
+                <StackPanel>
+                    <ComboBox AutomationProperties.Name="Filtre" ItemsSource="{Binding Filters}"
+                              DisplayMemberPath="Label" SelectedValuePath="Kind"
+                              SelectedValue="{Binding SelectedFilter}" Margin="0,0,0,5"/>
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Intensité" Style="{StaticResource BodyText}" VerticalAlignment="Center"/>
+                        <Slider Grid.Column="1" AutomationProperties.Name="Intensité" Style="{StaticResource RncsSliderStyle}" Height="20" Margin="0"
+                                Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding Intensity, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Intensity, StringFormat={}{0}%}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Saturation" Style="{StaticResource BodyText}" VerticalAlignment="Center"/>
+                        <Slider Grid.Column="1" AutomationProperties.Name="Saturation" Style="{StaticResource RncsSliderStyle}" Height="20" Margin="0"
+                                Minimum="100" Maximum="160" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding Saturation, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Saturation, StringFormat={}{0}%}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Vibrance" Style="{StaticResource BodyText}" VerticalAlignment="Center"/>
+                        <Slider Grid.Column="1" AutomationProperties.Name="Vibrance" Style="{StaticResource RncsSliderStyle}" Height="20" Margin="0"
+                                Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding Vibrance, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Vibrance, StringFormat={}{0}%}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                        <Button Content="{Binding ToggleLabel}" Command="{Binding ToggleCommand}"
+                                Style="{StaticResource ActionButtonStyle}" Padding="10,5"/>
+                        <Button Content="Réinitialiser" Command="{Binding ResetCommand}" Style="{StaticResource FilterButton}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="9">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Aperçu" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding PreviewLabel}"
+                               Foreground="{StaticResource AccentBrush}" Margin="0,5,0,0"/>
+                    <Image Source="{Binding Preview}" MaxHeight="105" Stretch="Uniform"
+                           AutomationProperties.Name="Aperçu du filtre"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,8,0,0" Padding="9">
+            <StackPanel>
+                <TextBlock Text="Profils de filtre" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Créer le profil" Command="{Binding SaveProfileCommand}"
+                            Style="{StaticResource FilterButton}"/>
+                    <TextBlock DockPanel.Dock="Left" Text="Nom du profil" Style="{StaticResource BodyText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox AutomationProperties.Name="Nom du profil" MaxLength="32"
+                             VerticalContentAlignment="Center" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+                <DockPanel Grid.Column="2">
+                    <Button DockPanel.Dock="Right" Content="Supprimer" Command="{Binding DeleteProfileCommand}"
+                            Style="{StaticResource FilterButton}"/>
+                    <Button DockPanel.Dock="Right" Content="Charger" Command="{Binding LoadProfileCommand}"
+                            Style="{StaticResource FilterButton}"/>
+                    <ComboBox AutomationProperties.Name="Profils sauvegardés" ItemsSource="{Binding Profiles}"
+                              SelectedItem="{Binding SelectedProfile}" MinHeight="24"/>
+                </DockPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
+    </Grid>
+</UserControl>
+
+

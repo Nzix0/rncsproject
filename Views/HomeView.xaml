@@ -1,0 +1,98 @@
+<UserControl x:Class="RncsProject.Views.HomeView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:views="clr-namespace:RncsProject.Views">
+ <UserControl.Resources>
+  <LinearGradientBrush x:Key="ModuleSurface" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#071D31"/><GradientStop Color="#050F1D" Offset=".55"/><GradientStop Color="#09233C" Offset="1"/>
+  </LinearGradientBrush>
+  <Style x:Key="ModuleButton" TargetType="Button">
+   <Setter Property="Background" Value="{StaticResource ModuleSurface}"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Frame" CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="{StaticResource EdgeGradient}" BorderThickness="3,1,1,1">
+     <views:RoundedGrid Radius="10"><Path IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="118" Height="56" Stretch="Fill" Fill="#18144367" Data="M0,56 L58,0 H76 L18,56 Z M49,56 L107,0 H118 L60,56 Z"/><ContentPresenter Margin="8,5"/></views:RoundedGrid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#37CCFF"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#A5E8FF"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <DataTemplate x:Key="FilterArt">
+   <Border CornerRadius="7" Width="100" Height="69">
+    <Border.Background><ImageBrush ImageSource="/Resources/Images/Arena.png" Stretch="UniformToFill"/></Border.Background>
+    <Grid><Border Width="50" HorizontalAlignment="Left" Background="#4476CDFF" CornerRadius="7,0,0,7"/><Border Width="1" Background="#C8F6FF"/><Border Width="17" Height="17" CornerRadius="9" Background="#123853"><TextBlock Text="↔" HorizontalAlignment="Center"/></Border></Grid>
+   </Border>
+  </DataTemplate>
+  <DataTemplate x:Key="SoundArt">
+   <Viewbox><Canvas Width="100" Height="65"><Path Stroke="#009EED" StrokeThickness="4" StrokeDashArray="1 .36" Data="M5,60 V42 M15,60 V32 M25,60 V48 M35,60 V16 M45,60 V3 M55,60 V23 M65,60 V39 M75,60 V12 M85,60 V28 M95,60 V46"/></Canvas></Viewbox>
+  </DataTemplate>
+  <DataTemplate x:Key="CustomizerArt">
+   <Border Background="#06101F" CornerRadius="7" BorderBrush="#204564" BorderThickness="1" Padding="5,8">
+    <Viewbox><Canvas Width="102" Height="23">
+     <Path Stroke="#06CFFF" StrokeThickness="2" Data="M10,1 V7 M10,15 V21 M0,11 H6 M14,11 H20"/>
+     <Path Stroke="#FF535A" StrokeThickness="2" Data="M37,1 V7 M37,15 V21 M27,11 H33 M41,11 H47"/>
+     <Path Stroke="#54E789" StrokeThickness="2" Data="M64,1 V7 M64,15 V21 M54,11 H60 M68,11 H74"/>
+     <Path Stroke="#D778FA" StrokeThickness="2" Data="M91,1 V7 M91,15 V21 M81,11 H87 M95,11 H101"/>
+    </Canvas></Viewbox>
+   </Border>
+  </DataTemplate>
+  <DataTemplate x:Key="FPSArt">
+   <Viewbox><Grid Width="83" Height="74"><Path Data="M12,59 A34,34 0 1 1 71,59" Stroke="#194036" StrokeThickness="5"/><Path Data="M12,59 A34,34 0 0 1 58,11" Stroke="#36D988" StrokeThickness="5"/><StackPanel VerticalAlignment="Center"><TextBlock Text="—" FontSize="20" HorizontalAlignment="Center"/><TextBlock Text="FPS" HorizontalAlignment="Center" FontSize="11"/></StackPanel></Grid></Viewbox>
+  </DataTemplate>
+  <DataTemplate x:Key="OverlayArt">
+   <Border BorderBrush="#244C69" BorderThickness="1" Background="#071320" Padding="4" CornerRadius="7">
+    <StackPanel><TextBlock Text="VISEUR" Foreground="#64CFFF" FontWeight="SemiBold" FontSize="11"/>
+     <TextBlock FontSize="11" Foreground="{StaticResource TextBrush}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="Désactivé"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.OverlayEnabled, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True"><Setter Property="Text" Value="Activé"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+    </StackPanel>
+   </Border>
+  </DataTemplate>
+  <DataTemplate x:Key="DisplayArt">
+   <Border BorderBrush="#244C69" BorderThickness="1" Background="#071320" Padding="3,6" CornerRadius="7"><TextBlock Text="{Binding DataContext.Resolution, RelativeSource={RelativeSource AncestorType=UserControl}}" HorizontalAlignment="Center" FontSize="10" TextWrapping="Wrap" TextAlignment="Center"/></Border>
+  </DataTemplate>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <Grid Margin="10,6,10,7">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <views:WelcomeBanner/>
+   <DockPanel Grid.Row="1" Margin="2,6,2,4">
+    <Path Data="M12,1 L2,13 H9 L7,21 18,9 H11 Z" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.8" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <TextBlock Text="Modules disponibles" FontSize="21" FontWeight="SemiBold"/>
+    <Border Height="1" Margin="14,0,0,0" Background="{StaticResource FrameEdgeBrush}" VerticalAlignment="Center"/>
+   </DockPanel>
+   <ItemsControl Grid.Row="2" ItemsSource="{Binding Modules}" Margin="-5,-4">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" Rows="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate><DataTemplate>
+     <Grid Margin="5,4">
+      <Button Style="{StaticResource ModuleButton}" AutomationProperties.Name="{Binding Title}" Command="{Binding DataContext.OpenModuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Destination}">
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="22"/></Grid.RowDefinitions>
+        <DockPanel><TextBlock DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" Text="{Binding Icon}" Foreground="{StaticResource AccentBrush}" FontSize="19" Margin="0,0,7,0"/><TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap"/></DockPanel>
+        <Grid Grid.Row="1" Margin="0,5,0,0">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="2.4*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+         <TextBlock Text="{Binding Description}" Style="{StaticResource BodyText}" TextWrapping="Wrap" FontSize="12" Margin="0,0,5,0"/>
+         <ContentControl Grid.Column="1" Content="{Binding}" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" MaxWidth="82" MaxHeight="38">
+          <ContentControl.Style><Style TargetType="ContentControl"><Style.Triggers>
+           <DataTrigger Binding="{Binding Destination}" Value="Filter"><Setter Property="ContentTemplate" Value="{StaticResource FilterArt}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Destination}" Value="Sound"><Setter Property="ContentTemplate" Value="{StaticResource SoundArt}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Destination}" Value="Customizer"><Setter Property="ContentTemplate" Value="{StaticResource CustomizerArt}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Destination}" Value="FPS"><Setter Property="ContentTemplate" Value="{StaticResource FPSArt}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Destination}" Value="Overlay"><Setter Property="ContentTemplate" Value="{StaticResource OverlayArt}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Destination}" Value="Display"><Setter Property="ContentTemplate" Value="{StaticResource DisplayArt}"/></DataTrigger>
+          </Style.Triggers></Style></ContentControl.Style>
+         </ContentControl>
+        </Grid>
+        <Border Grid.Row="2" Width="22" Height="22" CornerRadius="13" HorizontalAlignment="Right" Background="#102A4A" BorderBrush="#285175" BorderThickness="1"><Path Data="M1,6 H13 M8,1 L13,6 8,11" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#C9EAFF" StrokeThickness="1.5"/></Border>
+       </Grid>
+      </Button>
+      <CheckBox x:Name="GameSwitch" Content="Activer en jeu" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,7" Visibility="Collapsed" IsEnabled="False" ToolTipService.ShowOnDisabled="True" ToolTip="Module en démonstration"/>
+     </Grid>
+     <DataTemplate.Triggers>
+      <DataTrigger Binding="{Binding Destination}" Value="Sound"><Setter TargetName="GameSwitch" Property="Visibility" Value="Visible"/></DataTrigger>
+      <DataTrigger Binding="{Binding Destination}" Value="Customizer"><Setter TargetName="GameSwitch" Property="Visibility" Value="Visible"/><Setter TargetName="GameSwitch" Property="IsEnabled" Value="True"/><Setter TargetName="GameSwitch" Property="ToolTip" Value="Afficher le viseur au-dessus du jeu"/><Setter TargetName="GameSwitch" Property="IsChecked" Value="{Binding DataContext.OverlayEnabled, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"/></DataTrigger>
+     </DataTemplate.Triggers>
+    </DataTemplate></ItemsControl.ItemTemplate>
+   </ItemsControl>
+  </Grid>
+ </ScrollViewer>
+</UserControl>
